@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import RequiredMark, { RequiredNote } from '@/components/molecules/required-mark'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -12,7 +13,7 @@ const InviteDialog = () => {
         <DialogTitle>Tambah admin</DialogTitle>
         <DialogDescription>Supabase mengirim link ke email ini. Admin baru mengatur password sendiri, jadi kamu tidak perlu tahu passwordnya.</DialogDescription>
         <div>
-          <Label className="mb-2 block" htmlFor="invite-email">Email</Label>
+          <Label className="mb-2 block" htmlFor="invite-email">Email<RequiredMark /></Label>
           <Input className="h-12 text-base" id="invite-email" name="email" type="email" required autoComplete="off" maxLength={254} />
         </div>
         <DialogFooter>

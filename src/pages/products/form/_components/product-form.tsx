@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
+import RequiredMark, { RequiredNote } from '@/components/molecules/required-mark'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -13,8 +14,8 @@ const NO_CATEGORY = 'none'
 const toInt = (value: string) => value.trim() === '' ? null : Number(value)
 const isInt = (value: number | null, min: number, max: number) => value === null || (Number.isInteger(value) && value >= min && value <= max)
 
-const Field = ({ label, htmlFor, hint, error, children }: { label: string; htmlFor: string; hint?: string; error?: string; children: React.ReactNode }) => <div>
-  <Label className="mb-2 block" htmlFor={htmlFor}>{label}</Label>
+const Field = ({ label, htmlFor, hint, error, required, children }: { label: string; htmlFor: string; hint?: string; error?: string; required?: boolean; children: React.ReactNode }) => <div>
+  <Label className="mb-2 block" htmlFor={htmlFor}>{label}{required && <RequiredMark />}</Label>
   {children}
   {error ? <p className="mt-2 text-sm text-destructive" role="alert">{error}</p> : hint && <p className="mt-2 text-sm text-muted-foreground">{hint}</p>}
 </div>
@@ -65,7 +66,8 @@ const ProductForm = () => {
   }
 
   return <form className="grid gap-5 rounded-lg border bg-card p-5" onSubmit={onSubmit}>
-    <Field label="Nama produk" htmlFor="product-name">
+    <RequiredNote />
+    <Field label="Nama produk" htmlFor="product-name" required>
       <Input className="h-12 text-base" id="product-name" required maxLength={150} autoComplete="off" value={name} onChange={event => setName(event.target.value)} />
     </Field>
     <Field label="Slug" htmlFor="product-slug" hint={product ? 'Alamat halaman produk. Tidak berubah saat nama diganti.' : 'Alamat halaman produk, terisi otomatis dari nama.'}>
@@ -87,7 +89,7 @@ const ProductForm = () => {
       <Textarea className="min-h-28 text-base" id="product-description" maxLength={5000} value={description} onChange={event => setDescription(event.target.value)} />
     </Field>
     <div className="grid gap-5 sm:grid-cols-2">
-      <Field label="Harga (Rp)" htmlFor="product-price" error={errors.price} hint="Satu harga untuk semua varian. Produk kustom: harga untuk karakter pertama.">
+      <Field label="Harga (Rp)" htmlFor="product-price" error={errors.price} hint="Satu harga untuk semua varian. Produk kustom: harga untuk karakter pertama. Wajib diisi sebelum produk ditayangkan.">
         <Input className="h-12 text-base" id="product-price" inputMode="numeric" autoComplete="off" value={price} onChange={event => setPrice(event.target.value)} aria-invalid={Boolean(errors.price)} placeholder="20000" />
       </Field>
       <Field label="Berat (gram)" htmlFor="product-weight" error={errors.weight} hint="Dipakai untuk hitung ongkir.">
@@ -99,13 +101,13 @@ const ProductForm = () => {
       <Field label="Ukuran" htmlFor="product-dimensions">
         <Input className="h-12 text-base" id="product-dimensions" maxLength={100} autoComplete="off" value={dimensions} onChange={event => setDimensions(event.target.value)} />
       </Field>
-      <Field label="Lama produksi (hari)" htmlFor="product-days" error={errors.days}>
-        <Input className="h-12 text-base" id="product-days" inputMode="numeric" autoComplete="off" value={productionDays} onChange={event => setProductionDays(event.target.value)} aria-invalid={Boolean(errors.days)} />
+      <Field label="Lama produksi (hari)" htmlFor="product-days" error={errors.days} required>
+        <Input className="h-12 text-base" id="product-days" required inputMode="numeric" autoComplete="off" value={productionDays} onChange={event => setProductionDays(event.target.value)} aria-invalid={Boolean(errors.days)} />
       </Field>
     </div>
     <ToggleRow id="product-customization" label="Bisa dikustomisasi" hint="Pembeli mengatur sendiri (mis. nama dan warna). Butuh pratinjau khusus di toko; tanpa itu tampil foto biasa." checked={hasCustomization} onChange={setHasCustomization} />
-    {hasCustomization && <Field label="Tambahan harga per karakter (Rp)" htmlFor="product-per-char" error={errors.perChar} hint="Dikenakan mulai karakter kedua.">
-      <Input className="h-12 text-base" id="product-per-char" inputMode="numeric" autoComplete="off" value={perChar} onChange={event => setPerChar(event.target.value)} aria-invalid={Boolean(errors.perChar)} placeholder="5000" />
+    {hasCustomization && <Field label="Tambahan harga per karakter (Rp)" htmlFor="product-per-char" error={errors.perChar} hint="Dikenakan mulai karakter kedua." required>
+      <Input className="h-12 text-base" id="product-per-char" required inputMode="numeric" autoComplete="off" value={perChar} onChange={event => setPerChar(event.target.value)} aria-invalid={Boolean(errors.perChar)} placeholder="5000" />
     </Field>}
     <ToggleRow id="product-stock" label="Lacak stok" hint="Mati = selalu tersedia (dibuat sesuai pesanan). Hidup = stok varian yang dihitung; pengaturan varian menyusul." checked={trackStock} onChange={setTrackStock} />
     <ToggleRow id="product-featured" label="Unggulan" hint="Muncul lebih dulu di katalog." checked={featured} onChange={setFeatured} />

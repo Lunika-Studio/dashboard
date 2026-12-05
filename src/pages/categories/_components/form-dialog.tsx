@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import RequiredMark, { RequiredNote } from '@/components/molecules/required-mark'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -17,7 +18,7 @@ const FormFields = ({ mode, initialName, initialSlug }: FormFieldsProps) => {
     <DialogTitle>{isCreate ? 'Tambah kategori' : 'Ubah kategori'}</DialogTitle>
     <DialogDescription>{isCreate ? 'Slug dipakai di alamat halaman dan terisi otomatis dari nama.' : 'Mengubah nama tidak mengubah slug, supaya alamat lama tetap berlaku.'}</DialogDescription>
     <div>
-      <Label className="mb-2 block" htmlFor="category-name">Nama</Label>
+      <Label className="mb-2 block" htmlFor="category-name">Nama<RequiredMark /></Label>
       <Input className="h-12 text-base" id="category-name" name="name" required maxLength={100} autoComplete="off" value={name} onChange={event => setName(event.target.value)} />
     </div>
     <div>
