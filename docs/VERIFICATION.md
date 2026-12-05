@@ -81,3 +81,7 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 - Feedback aksi (kategori tambah/ubah/hapus, admin undang/cabut) memakai shadcn Sonner (`components/ui/sonner.tsx`, `<Toaster />` di `main.tsx`); notice dan error inline dihapus, kecuali error fetch awal yang tetap inline dengan "Coba lagi". Paket baru: `sonner` (tanpa `next-themes`).
 - Daftar kategori jadi tabel shadcn (Nama, Slug, Produk, Aksi); slug tampil tanpa prefix `/`.
 - PASS: typecheck, build. PASS (lokal, API tiruan + sesi palsu): toast sukses muncul dan dialog menutup; toast error muncul dan dialog tetap terbuka; tabel kategori rapi di 1100px dan 375px. NOT VERIFIED: toast untuk alur admin (undang/cabut) di browser, dan dengan API/login asli.
+
+## Halaman Filament
+
+- Halaman `/filament` (tabel, tambah/ubah dialog dengan shadcn Select + Switch + pemilih warna, hapus dengan konfirmasi, toast) mengikuti pola Kategori. PASS: typecheck, build. NOT VERIFIED di browser (belum diuji dengan API tiruan/sesi palsu maupun login asli).

@@ -10,6 +10,7 @@ const PageForgotPassword = lazy(() => import('@/pages/forgot-password'))
 const PageHome = lazy(() => import('@/pages/home'))
 const PageAdminUsers = lazy(() => import('@/pages/admin/users'))
 const PageCategories = lazy(() => import('@/pages/categories'))
+const PageFilaments = lazy(() => import('@/pages/filaments'))
 const PageSetPassword = lazy(() => import('@/pages/set-password'))
 const Page404 = lazy(() => import('@/pages/404'))
 
@@ -23,6 +24,7 @@ const Router = () => (
           <Route element={<AdminLayout />}>
             <Route path={ROUTES.HOME} element={<PageHome />} />
             <Route path={ROUTES.CATEGORIES} element={<PageCategories />} />
+            <Route path={ROUTES.FILAMENTS} element={<PageFilaments />} />
             <Route path={ROUTES.ADMIN_USERS} element={<PageAdminUsers />} />
           </Route>
           <Route path={ROUTES.SET_PASSWORD} element={<PageSetPassword />} />
