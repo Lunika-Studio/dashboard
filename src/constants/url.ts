@@ -1,4 +1,4 @@
-export const ROUTES = { HOME: '/', LOGIN: '/login', ADMIN_USERS: '/admin', SET_PASSWORD: '/atur-password' } as const
+export const ROUTES = { HOME: '/', LOGIN: '/login', ADMIN_USERS: '/admin', SET_PASSWORD: '/atur-password', FORGOT_PASSWORD: '/lupa-password' } as const
 
 export const API_ENDPOINTS = {
   ADMIN_PROFILE: '/v1/admin/me',

@@ -1,6 +1,6 @@
 import type { AdminIdentity, AdminSession, LoginInput } from '@/types/auth'
 import type { ServiceResult } from '@/types/api'
-import { API_ENDPOINTS } from '@/constants/url'
+import { API_ENDPOINTS, ROUTES } from '@/constants/url'
 import { api } from '@/utils/api'
 import { supabase } from '@/utils/session'
 
@@ -42,4 +42,11 @@ export const updatePassword = async (password: string): Promise<void> => {
   if (error?.code === 'weak_password') throw new Error('Password terlalu lemah. Gunakan kombinasi yang lebih panjang.')
   if (error?.code === 'same_password') throw new Error('Password baru harus berbeda dari password lama.')
   if (error) throw new Error('Password belum bisa disimpan. Buka lagi link undangan atau minta undangan baru.')
+}
+
+export const requestPasswordReset = async (email: string): Promise<void> => {
+  if (!supabase) throw new Error('Login belum dikonfigurasi.')
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${ROUTES.SET_PASSWORD}` })
+  if (error?.status === 429 || error?.code === 'over_email_send_rate_limit') throw new Error('Terlalu banyak permintaan. Coba lagi beberapa menit lagi.')
+  if (error) throw new Error('Link belum bisa dikirim. Coba lagi sebentar.')
 }

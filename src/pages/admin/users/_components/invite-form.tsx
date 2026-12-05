@@ -5,8 +5,8 @@ import { usePageContext } from '../_context'
 
 const InviteForm = () => {
   const { inviteBusy, inviteError, inviteNotice, handleInvite } = usePageContext()
-  return <form className="rounded-[8px_32px_8px_8px] bg-card p-6 min-[600px]:p-8" onSubmit={handleInvite}>
-    <h2 className="mb-2 text-xl font-bold">Undang admin</h2>
+  return <form className="rounded-lg border bg-card p-5" onSubmit={handleInvite}>
+    <h2 className="mb-2 text-lg font-bold">Undang admin</h2>
     <p className="text-muted-foreground">Supabase mengirim link ke email ini. Admin baru mengatur password sendiri, jadi kamu tidak perlu tahu passwordnya.</p>
     <Label className="mt-5 mb-2 block" htmlFor="invite-email">Email</Label>
     <Input className="h-12 text-base" id="invite-email" name="email" type="email" required autoComplete="off" maxLength={254} aria-describedby={inviteError ? 'invite-error' : undefined} aria-invalid={Boolean(inviteError)} />

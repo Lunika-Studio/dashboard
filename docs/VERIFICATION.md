@@ -43,3 +43,12 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 - PASS: post-rename standalone Vite production build and TypeScript checks passed.
 - PASS: browser console scan returned no errors in the current unconfigured-login state.
 - PASS: original logo artwork and cream canvas preserved; header uses the original cream. No generated brand asset was introduced.
+
+## Admin shell (sidebar and drawer) and forgot password
+
+- PASS: `npm run typecheck` and `npm run build` after adding the admin layout, sheet drawer, `lucide-react`, and the `/lupa-password` route.
+- PASS (layout check against a local mock API and a fake session, not real Supabase): desktop shows the sidebar, sticky page header, and cards; at 375px the top bar shows the menu button and centered logo, and the drawer opens with the menu, active item, and profile footer.
+- PASS: login shows "Lupa password?" on its own line, not touching the sign-in button (fixed after the first check).
+- PASS: forgot password form renders at 375px; submitting with a dummy key shows the Indonesian error message and sends no email.
+- PASS (owner confirmed on 2026-12-05): the Supabase password recovery email arrived from no-reply@lunikastudio.com via Hostinger SMTP and rendered with the bbb-style Lunika template.
+- NOT VERIFIED: the success state ("Cek email kamu") of the forgot password page against real Supabase, and opening the recovery link through the whole flow including setting a new password.

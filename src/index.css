@@ -7,6 +7,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
   --color-popover: var(--card);
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -29,7 +30,7 @@
 }
 
 @layer base {
-  :root { color-scheme: light; --background: #f1e5d5; --foreground: #36291f; --card: #fffaf2; --primary: #9d3f27; --secondary: #f1e5d5; --radius: 10px; }
+  :root { color-scheme: light; --background: #f1e5d5; --foreground: #36291f; --card: #fffaf2; --sidebar: #fdf6ee; --primary: #9d3f27; --secondary: #f1e5d5; --radius: 10px; }
   * { @apply border-border; }
   body { @apply m-0 bg-background font-sans text-foreground leading-relaxed; }
   a[href], button, summary, select, label[for] { cursor: pointer; }

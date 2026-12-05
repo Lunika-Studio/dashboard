@@ -1,6 +1,8 @@
+import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { ROUTES } from '@/constants/url'
 import { usePageContext } from '../_context'
 
 const PageContent = () => {
@@ -14,6 +16,7 @@ const PageContent = () => {
       <Input className="h-12 text-base" id="email" name="email" type="email" required autoComplete="username" maxLength={254} />
       <Label className="mt-5 mb-2 block" htmlFor="password">Password</Label>
       <Input className="h-12 text-base" id="password" name="password" type="password" required autoComplete="current-password" />
+      <Link className="mt-2 block w-fit py-2 text-sm underline" to={ROUTES.FORGOT_PASSWORD}>Lupa password?</Link>
       <Button className="mt-6 h-12 px-5" type="submit" disabled={busy}>{busy ? 'Sedang masuk…' : 'Masuk'}</Button>
     </form>
     {error && <p className="mt-4 rounded-sm border border-destructive bg-card p-4 wrap-anywhere text-destructive" role="alert">{error}</p>}
