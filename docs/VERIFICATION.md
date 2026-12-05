@@ -90,3 +90,8 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 
 - Halaman `/produk` (tabel: foto utama, nama, kategori, harga, status; hapus dengan konfirmasi), `/produk/baru` dan `/produk/:id` (form: nama, slug otomatis readonly, kategori, judul SEO, deskripsi, harga, berat, bahan, ukuran, lama produksi, kustomisasi + tambahan per karakter, lacak stok, unggulan, tayang) dan pengelola foto (tambah, deskripsi, naik/turun, hapus) di halaman ubah. Foto diunggah langsung ke Supabase Storage dengan token dari API, lalu didaftarkan ke API.
 - PASS: typecheck, build. NOT VERIFIED di browser (butuh login admin nyata atau sesi palsu; belum dicoba), termasuk unggah foto ke Storage sungguhan, batas 20 MB, dan tampilan 375px. Varian dan stok per varian belum punya UI (`Lacak stok` hanya flag).
+
+## Kompresi foto produk
+
+- Foto dikecilkan di browser sebelum diunggah (`src/utils/image.ts`): sisi terpanjang maks 1600 px, diubah ke WebP kualitas 0,82, orientasi EXIF diterapkan; bila gagal atau hasilnya tidak lebih kecil, file asli dipakai. Batas 20 MB berlaku untuk file asli yang dipilih.
+- PASS (fungsi diuji di browser dengan gambar buatan): PNG 4000×3000 (7,8 MB) → WebP 1600×1200 (193 KB); WebP kecil tidak diubah; file rusak dikembalikan apa adanya. NOT VERIFIED: foto kamera sungguhan dengan EXIF rotasi, dan alur unggah penuh ke Storage.

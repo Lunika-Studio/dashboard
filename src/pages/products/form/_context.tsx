@@ -8,6 +8,7 @@ import type { Product, ProductInput } from '@/types/product'
 import { getCategories } from '@/services/category'
 import { createProduct, deletePhoto, getProduct, MAX_PHOTO_BYTES, PHOTO_TYPES, reorderPhotos, updatePhotoAlt, updateProduct, uploadPhoto } from '@/services/product'
 import { errorMessage } from '@/utils/error'
+import { compressImage } from '@/utils/image'
 
 export const MAX_PHOTOS = 10
 
@@ -102,7 +103,7 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
         if (!(PHOTO_TYPES as readonly string[]).includes(file.type)) { toast.error(`“${file.name}” dilewati: pakai foto WebP, PNG, atau JPEG.`); continue }
         if (file.size > MAX_PHOTO_BYTES) { toast.error(`“${file.name}” dilewati: ukuran maksimal 20 MB.`); continue }
         try {
-          await uploadPhoto(token, id, file)
+          await uploadPhoto(token, id, await compressImage(file))
           added += 1
         } catch (error) {
           toast.error(errorMessage(error))
