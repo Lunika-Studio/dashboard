@@ -1,0 +1,45 @@
+# Dashboard foundation verification, 5 December 2026
+
+Scope: React/Vite admin session shell with Tailwind CSS 4 and local shadcn/ui. Supabase URL/publishable key are not populated locally, so the browser displays the explicit unconfigured-login state. This is not a completed management dashboard.
+
+## Observed checks
+
+- PASS: independent install, TypeScript checks, and production Vite build.
+- PASS: current unconfigured-login state renders without console errors.
+- PASS: skip-to-content link targets the main landmark.
+- PASS: latest Tailwind shell at effective width 375px has scrollWidth 375px; screenshot shows all text inside its panels.
+- PASS: auth code checks admin membership via the API before showing verified identity; API tests reject requests without bearer authentication.
+- Login, logout, denied admin access, session expiration, timeout, and retry UI require real configuration before browser testing. These paths are implemented but not claimed as live-tested.
+
+## Antislop delivery gate for the shell
+
+- R-02/R-17/R-18/R-36/R-38 PASS: concise Indonesian copy, no invented statistics, people, products, or security claims.
+- R-03 PASS: measured 375px layout has no horizontal overflow.
+- R-23 PASS: header uses the user-supplied horizontal logo, and favicon comes from the supplied icon. No generated brand assets or fabricated business metrics.
+- R-24/R-26 PASS: the only visible link in this state is skip-to-content, which was exercised; no dead management navigation is shown.
+- R-25 PASS: calculated contrast: muted brown on ivory 6.94:1, muted brown on beige 5.81:1, dark brown on beige 11.32:1, ivory on terracotta 6.37:1.
+- R-27 PASS: explicit unconfigured, session-loading, access-checking, and error states in source. Unconfigured state observed.
+- R-28 PASS: no FAQ.
+- R-32/R-39 PASS: native link/forms, visible labels, focus ring, Indonesian lang, title, main/header/footer, and reduced-motion rule.
+- R-33 PASS: source edited directly; components fetched from the official shadcn registry using its CLI.
+- R-34/R-21 PASS: fixed light studio theme, with dark classes requiring an explicit .dark ancestor.
+- R-35 PASS: production build and current-state link interaction recorded above; authenticated controls excluded from this shell-only pass.
+- R-37 PASS: DESIGN.md records brief-derived ENERGY 2 / RHYTHM 2 / MOTION 1 and visual rationale.
+- R-40 PASS: no external media, remote font, or third-party blocking script; no field performance score claimed.
+- R-01/R-04/R-07/R-08/R-09/R-10/R-13/R-14/R-22 PASS: no gradients, decorative icons, patterns, arrows, promotional badges, glass, glows, filler cards, or illustrations.
+- R-06/R-12/R-19 PASS: system rounded sans supports form readability; subtle field shadow marks editability; motion limited to control feedback with reduced-motion support.
+- Liveliness PASS: studio wordmark, main login heading, asymmetric panel, warm surfaces, and reserved terracotta action color follow DESIGN.md.
+- C-1..C-5/R-05/R-11/R-15/R-16/R-20/R-29/R-30/R-31 PASS: documented decisions, honest current state, content-driven single-task layout, varied radii, specific copy, restrained palette, and no cloned dashboard.
+
+## Limits
+
+Real admin sign-in and database access remain unverified. Product/order management, payment verification, customer messaging, and production deployment are not implemented by this foundation milestone.
+
+## Rename, supplied logo and favicon
+
+- PASS: folder, package/lockfile name, browser title, and header label now use dashboard. Existing admin role/auth endpoint naming is preserved.
+- PASS: original horizontal PNG loads in the header at 128 × 49 CSS pixels on a 320px viewport; measured scrollWidth is 320px.
+- PASS: browser head references favicon.ico, 16px/32px PNGs, and a 180px Apple touch icon; ICO frames were inspected locally.
+- PASS: post-rename standalone Vite production build and TypeScript checks passed.
+- PASS: browser console scan returned no errors in the current unconfigured-login state.
+- PASS: original logo artwork and cream canvas preserved; header uses the original cream. No generated brand asset was introduced.
