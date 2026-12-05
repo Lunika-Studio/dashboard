@@ -85,3 +85,8 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 ## Halaman Filament
 
 - Halaman `/filament` (tabel, tambah/ubah dialog dengan shadcn Select + Switch + pemilih warna, hapus dengan konfirmasi, toast) mengikuti pola Kategori. PASS: typecheck, build. NOT VERIFIED di browser (belum diuji dengan API tiruan/sesi palsu maupun login asli).
+
+## Produk (daftar, form, foto)
+
+- Halaman `/produk` (tabel: foto utama, nama, kategori, harga, status; hapus dengan konfirmasi), `/produk/baru` dan `/produk/:id` (form: nama, slug otomatis readonly, kategori, judul SEO, deskripsi, harga, berat, bahan, ukuran, lama produksi, kustomisasi + tambahan per karakter, lacak stok, unggulan, tayang) dan pengelola foto (tambah, deskripsi, naik/turun, hapus) di halaman ubah. Foto diunggah langsung ke Supabase Storage dengan token dari API, lalu didaftarkan ke API.
+- PASS: typecheck, build. NOT VERIFIED di browser (butuh login admin nyata atau sesi palsu; belum dicoba), termasuk unggah foto ke Storage sungguhan, batas 20 MB, dan tampilan 375px. Varian dan stok per varian belum punya UI (`Lacak stok` hanya flag).
