@@ -4,6 +4,7 @@ import { useAppContext } from '@/app-context'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/constants/url'
 import { errorMessage } from '@/utils/error'
+import PageLoading from '@/components/molecules/page-loading'
 import PageLayout from './page-layout'
 
 const AuthLayout = () => {
@@ -17,7 +18,7 @@ const AuthLayout = () => {
     finally { setBusy(false) }
   }, [handleSignOut])
 
-  if (isAuthLoading) return <PageLayout title="Memeriksa akses studio."><p role="status">Memeriksa sesi dan akses admin…</p></PageLayout>
+  if (isAuthLoading) return <PageLoading />
   if (!session) return <Navigate to={ROUTES.LOGIN} replace state={{ from: location.pathname }} />
   if (!user) return <PageLayout title="Akses belum bisa diperiksa.">
     <section className="rounded-[8px_32px_8px_8px] bg-card p-6 min-[600px]:p-8">

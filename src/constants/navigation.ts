@@ -1,4 +1,4 @@
-import { LayoutDashboard, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { LayoutDashboard, ShieldCheck, Tags, type LucideIcon } from 'lucide-react'
 import { ROUTES } from '@/constants/url'
 
 export interface NavigationItem {
@@ -16,6 +16,9 @@ export interface NavigationGroup {
 }
 
 export const NAVIGATION: NavigationGroup[] = [
-  { key: 'main', items: [{ key: 'home', label: 'Beranda', to: ROUTES.HOME, icon: LayoutDashboard, end: true }] },
-  { key: 'management', label: 'Pengelolaan', items: [{ key: 'admin-users', label: 'Tim admin', to: ROUTES.ADMIN_USERS, icon: ShieldCheck }] },
+  { key: 'main', items: [
+    { key: 'home', label: 'Beranda', to: ROUTES.HOME, icon: LayoutDashboard, end: true },
+    { key: 'categories', label: 'Kategori', to: ROUTES.CATEGORIES, icon: Tags },
+  ] },
+  { key: 'management', label: 'Pengelolaan', items: [{ key: 'admin-users', label: 'Admin', to: ROUTES.ADMIN_USERS, icon: ShieldCheck }] },
 ]

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { toast } from 'sonner'
 import { useAppContext } from '@/app-context'
 import type { AdminUser } from '@/types/admin-user'
 import { getAdminUsers, inviteAdminUser, revokeAdminUser } from '@/services/admin-user'
@@ -11,13 +12,13 @@ interface AdminUsersContextValue {
   refetch: () => Promise<void>
   currentUserId: string | null
   isOwner: boolean
+  inviteOpen: boolean
+  openInvite: () => void
+  closeInvite: () => void
   inviteBusy: boolean
-  inviteError: string
-  inviteNotice: string
   handleInvite: (event: FormEvent<HTMLFormElement>) => Promise<void>
   revokeTarget: AdminUser | null
   revokeBusy: boolean
-  revokeError: string
   openRevoke: (user: AdminUser) => void
   closeRevoke: () => void
   confirmRevoke: () => Promise<void>
@@ -30,12 +31,10 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
   const [users, setUsers] = useState<AdminUser[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [inviteOpen, setInviteOpen] = useState(false)
   const [inviteBusy, setInviteBusy] = useState(false)
-  const [inviteError, setInviteError] = useState('')
-  const [inviteNotice, setInviteNotice] = useState('')
   const [revokeTarget, setRevokeTarget] = useState<AdminUser | null>(null)
   const [revokeBusy, setRevokeBusy] = useState(false)
-  const [revokeError, setRevokeError] = useState('')
   const token = session?.access_token
 
   const handleFetch = useCallback(async (signal?: AbortSignal) => {
@@ -60,29 +59,34 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
 
   const refetch = useCallback(() => handleFetch(), [handleFetch])
 
+  const openInvite = useCallback(() => {
+    setInviteOpen(true)
+  }, [])
+  const closeInvite = useCallback(() => {
+    if (!inviteBusy) setInviteOpen(false)
+  }, [inviteBusy])
+
   const handleInvite = useCallback(async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!token || inviteBusy) return
     const form = event.currentTarget
     const email = String(new FormData(form).get('email')).trim()
     setInviteBusy(true)
-    setInviteError('')
-    setInviteNotice('')
     try {
       const { data } = await inviteAdminUser(token, email)
-      if (data.emailSent) setInviteNotice(`Undangan terkirim ke ${data.user.email}. Akses aktif setelah dia membuka link di email dan mengatur password.`)
-      else setInviteNotice(`${data.user.email} sudah punya akun, jadi akses admin langsung aktif tanpa email.`)
+      if (data.emailSent) toast.success(`Undangan terkirim ke ${data.user.email}. Akses aktif setelah dia membuka link di email dan mengatur password.`)
+      else toast.success(`${data.user.email} sudah punya akun, jadi akses admin langsung aktif tanpa email.`)
       form.reset()
+      setInviteOpen(false)
       await handleFetch()
     } catch (error) {
-      setInviteError(errorMessage(error))
+      toast.error(errorMessage(error))
     } finally {
       setInviteBusy(false)
     }
   }, [token, inviteBusy, handleFetch])
 
   const openRevoke = useCallback((target: AdminUser) => {
-    setRevokeError('')
     setRevokeTarget(target)
   }, [])
   const closeRevoke = useCallback(() => {
@@ -92,14 +96,13 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
   const confirmRevoke = useCallback(async () => {
     if (!token || !revokeTarget) return
     setRevokeBusy(true)
-    setRevokeError('')
     try {
       await revokeAdminUser(token, revokeTarget.id)
+      toast.success(revokeTarget.status === 'invited' ? 'Undangan dibatalkan.' : 'Akses admin dicabut.')
       setRevokeTarget(null)
-      setInviteNotice('')
       await handleFetch()
     } catch (error) {
-      setRevokeError(errorMessage(error))
+      toast.error(errorMessage(error))
     } finally {
       setRevokeBusy(false)
     }
@@ -107,8 +110,8 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
 
   return <PageContext.Provider value={{
     users, isLoading, error, refetch, currentUserId: user?.id ?? null, isOwner: user?.role === 'owner',
-    inviteBusy, inviteError, inviteNotice, handleInvite,
-    revokeTarget, revokeBusy, revokeError, openRevoke, closeRevoke, confirmRevoke,
+    inviteOpen, openInvite, closeInvite, inviteBusy, handleInvite,
+    revokeTarget, revokeBusy, openRevoke, closeRevoke, confirmRevoke,
   }}>{children}</PageContext.Provider>
 }
 

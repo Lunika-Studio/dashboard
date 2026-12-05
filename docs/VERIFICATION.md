@@ -52,3 +52,32 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 - PASS: forgot password form renders at 375px; submitting with a dummy key shows the Indonesian error message and sends no email.
 - PASS (owner confirmed on 2026-12-05): the Supabase password recovery email arrived from no-reply@lunikastudio.com via Hostinger SMTP and rendered with the bbb-style Lunika template.
 - NOT VERIFIED: the success state ("Cek email kamu") of the forgot password page against real Supabase, and opening the recovery link through the whole flow including setting a new password.
+
+## Kategori (`/kategori`)
+
+- PASS: `npm run typecheck` dan `npm run build` (dashboard); `npm run typecheck`, `npm run build`, `npm test` (api, 33 test lolos termasuk 9 test kategori).
+- PASS (cek lokal terhadap API tiruan dan sesi palsu, bukan Supabase asli, 2026-12-05): daftar tampil; tambah dengan pratinjau slug dari nama ("Mainan Édukasi" → `mainan-edukasi`); slug duplikat menampilkan "Slug sudah dipakai kategori lain." di dalam dialog; ubah mengisi nilai awal; hapus menyebut jumlah produk yang jadi tanpa kategori; di 375px dialog muat dan tidak ada overflow horizontal.
+- PASS: API asli lokal membalas 401 untuk `/v1/admin/categories` tanpa token atau dengan token tidak valid.
+- NOT VERIFIED: state error dan kosong halaman Kategori di browser (hanya lewat baca kode; mematikan API tiruan memicu guard admin lebih dulu), dan seluruh alur dengan login admin nyata di dev (belum di-deploy).
+
+## Halaman Admin (tabel) dan komponen shadcn
+
+- PASS: `npm run typecheck` dan `npm run build`.
+- PASS (cek lokal, API tiruan + sesi palsu): `/admin` (menu "Admin", sebelumnya "Tim admin") menampilkan tabel shadcn `Table` (email, peran, status, terakhir masuk, aksi); tombol "Tambah admin" di header membuka dialog undang dan menutup setelah berhasil; di 375px tabel muat tanpa overflow (kolom Peran dan Terakhir masuk disembunyikan di layar kecil).
+- Container daftar Kategori dan kartu Beranda dibuat full width (tanpa `max-w-2xl`); belum dilihat di browser.
+- Aturan baru "shadcn/ui first" di `dashboard` dan `store` (`CLAUDE.md`, `AGENTS.md`, `.claude/rules/conventions.md`). Catatan: CLI shadcn menulis `import { cn } from "cn"` dan menambah paket npm `cn`; sudah diperbaiki dan dibatalkan.
+
+## Loading: progress bar menggantikan teks
+
+- Teks "Memeriksa sesi dan akses admin…", "Memuat dashboard…" dan "Memeriksa sesi…" (login, lupa password) diganti `components/molecules/page-loading.tsx` memakai shadcn `Progress` (progres perkiraan, berhenti di 90% sampai siap).
+- PASS: `npm run typecheck` dan `npm run build`. PASS (lokal): komponen dirender di dev server dan bar terisi naik. NOT VERIFIED: tampil lewat alur nyata (loading terlalu cepat untuk ditangkap).
+
+## Kategori: slug readonly
+
+- Form kategori: slug tidak bisa diketik; saat tambah, terisi otomatis dari Nama (`utils/slug.ts`, aturan sama dengan API); saat ubah, slug tetap. Form hanya mengirim `name`; server yang membuat slug. PASS: typecheck dan build. NOT VERIFIED di browser (belum dilihat setelah perubahan ini).
+
+## Toast, tabel kategori, slug tanpa prefix
+
+- Feedback aksi (kategori tambah/ubah/hapus, admin undang/cabut) memakai shadcn Sonner (`components/ui/sonner.tsx`, `<Toaster />` di `main.tsx`); notice dan error inline dihapus, kecuali error fetch awal yang tetap inline dengan "Coba lagi". Paket baru: `sonner` (tanpa `next-themes`).
+- Daftar kategori jadi tabel shadcn (Nama, Slug, Produk, Aksi); slug tampil tanpa prefix `/`.
+- PASS: typecheck, build. PASS (lokal, API tiruan + sesi palsu): toast sukses muncul dan dialog menutup; toast error muncul dan dialog tetap terbuka; tabel kategori rapi di 1100px dan 375px. NOT VERIFIED: toast untuk alur admin (undang/cabut) di browser, dan dengan API/login asli.
