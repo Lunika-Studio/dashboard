@@ -62,3 +62,17 @@ export default PageContextProvider
 
 - Pure functions only in `src/utils/` (except `api.ts` / `session.ts` client singletons)
 - `errorMessage(err)` — readable Indonesian message from any error shape
+
+## shadcn/ui First
+
+- For every UI component, use shadcn/ui first. Before writing a custom component, check whether shadcn has it (table, dialog, select, badge, card, tabs, dropdown-menu, form controls, ...) and add it to `src/components/ui/`.
+- Only build a custom component when shadcn has no equivalent, and compose it from shadcn primitives. Restyle through `className` and theme tokens, not by forking the primitive.
+- Add primitives with `npx shadcn@latest add <name>`, then review the diff: the CLI misreads the `utils` alias in `components.json` (`@/utils/classname`) and writes `import { cn } from "cn"` and adds a bogus `cn` npm package. Fix the import to `@/utils/classname` and revert `package.json` / `package-lock.json` before committing.
+- Keep the primitive files close to upstream; page-specific tweaks live in the page's `_components/`.
+
+## Feedback (toast)
+
+- Setelah sebuah aksi (simpan, tambah, ubah, hapus, undang, cabut), beri feedback lewat toast shadcn Sonner: `toast.success(...)` bila berhasil dan `toast.error(errorMessage(error))` bila gagal. Jangan memakai banner/teks inline untuk itu.
+- Dialog form tetap terbuka saat gagal dan menutup saat berhasil.
+- Error saat memuat data (fetch awal) tetap inline di area daftar, dengan tombol "Coba lagi".
+- `<Toaster />` dipasang sekali di `main.tsx`. Dashboard memakai tema terang tetap, jangan menambah `next-themes`.

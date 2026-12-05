@@ -40,6 +40,7 @@ src/
 
 ## Core Rules
 
+- **shadcn/ui first:** use shadcn/ui for every component; build custom ones only when shadcn has no equivalent. See `.claude/rules/conventions.md`.
 - Global state only in `app-context.tsx`; page state only in the page's `_context.tsx`.
 - Pages/components never call `axios` or `supabase` directly — always through `src/services/`.
 - Services return `Promise<{ data: T; status: boolean }>` and **reject** on failure; callers `try/catch` and show `errorMessage(error)`.
