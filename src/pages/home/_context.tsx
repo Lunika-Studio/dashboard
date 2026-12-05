@@ -4,6 +4,7 @@ import { errorMessage } from '@/utils/error'
 
 interface HomeContextValue {
   email: string | null
+  isOwner: boolean
   busy: boolean
   error: string
   logout: () => Promise<void>
@@ -18,7 +19,7 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
     try { await handleSignOut() } catch (error) { setError(errorMessage(error)) }
     finally { setBusy(false) }
   }, [handleSignOut])
-  return <PageContext.Provider value={{ email: user?.email ?? null, busy, error, logout }}>{children}</PageContext.Provider>
+  return <PageContext.Provider value={{ email: user?.email ?? null, isOwner: user?.role === 'owner', busy, error, logout }}>{children}</PageContext.Provider>
 }
 
 export const usePageContext = () => {

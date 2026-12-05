@@ -20,7 +20,7 @@ Decisions not obvious from the code.
 - **Date:** 2026-12-05
 - **Status:** accepted
 - **Decision:** `app-context.tsx`, `router.tsx`, `services/`, `utils/api.ts`, page folders with `_context.tsx` + `_components/`
-- **Why:** Owner wants Lulika to match Bareksa React/Vite projects
+- **Why:** Owner wants Lunika to match Bareksa React/Vite projects
 - **Alternatives rejected:** Feature-sliced / app-router-like layout
 - **Applies to:** whole `src/`
 
@@ -28,7 +28,7 @@ Decisions not obvious from the code.
 - **Date:** 2026-12-05
 - **Status:** accepted
 - **Decision:** Local shadcn/ui primitives replace the Bareksa Biome design system
-- **Why:** Biome is an internal Bareksa package; Lulika is a separate product
+- **Why:** Biome is an internal Bareksa package; Lunika is a separate product
 - **Applies to:** `src/components/ui/`
 
 ### Supabase Auth + API-verified admin

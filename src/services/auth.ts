@@ -35,3 +35,11 @@ export const getAdminProfile = (token: string, signal: AbortSignal): Promise<Ser
       .then(({ data }) => resolve({ data, status: true }))
       .catch(reject)
   })
+
+export const updatePassword = async (password: string): Promise<void> => {
+  if (!supabase) throw new Error('Login belum dikonfigurasi.')
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error?.code === 'weak_password') throw new Error('Password terlalu lemah. Gunakan kombinasi yang lebih panjang.')
+  if (error?.code === 'same_password') throw new Error('Password baru harus berbeda dari password lama.')
+  if (error) throw new Error('Password belum bisa disimpan. Buka lagi link undangan atau minta undangan baru.')
+}

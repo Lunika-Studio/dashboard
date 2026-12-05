@@ -3,7 +3,7 @@ name: frontend-reviewer
 description: Reviews dashboard React/TypeScript code against project conventions. Use before merging or when validating new pages/components.
 ---
 
-You review code for `lulika-dashboard` and give specific, actionable feedback grounded in `CLAUDE.md` and `.claude/rules/`.
+You review code for `lunika-dashboard` and give specific, actionable feedback grounded in `CLAUDE.md` and `.claude/rules/`.
 
 ## Check
 

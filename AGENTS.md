@@ -1,13 +1,13 @@
-# Lulika Dashboard — Agent Rules
+# Lunika Dashboard — Agent Rules
 
-Admin dashboard for Lulika Studio. Structure follows Bareksa `bareksa-sabo` (React + Vite). Detailed rules live in `.claude/rules/`; this file is the summary every agent reads first.
+Admin dashboard for Lunika Studio. Structure follows Bareksa `bareksa-sabo` (React + Vite). Detailed rules live in `.claude/rules/`; this file is the summary every agent reads first.
 
 ## Tech Stack
 
 - React 19 + TypeScript (strict mode), Vite 8, Node 24
 - React Router 8 (lazy-loaded routes, `react-router` package)
 - Tailwind CSS 4 + local shadcn/ui primitives (`src/components/ui/`)
-- Axios (`src/utils/api.ts`) for the Lulika Fastify API
+- Axios (`src/utils/api.ts`) for the Lunika Fastify API
 - Supabase JS — browser auth only, **publishable key only**
 
 ## Folder Structure
@@ -57,7 +57,7 @@ src/
 
 | Variable                        | Purpose                              |
 | ------------------------------- | ------------------------------------ |
-| `VITE_API_URL`                  | Lulika API base URL                  |
+| `VITE_API_URL`                  | Lunika API base URL                  |
 | `VITE_SUPABASE_URL`             | Supabase project URL                 |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable (browser) key   |
 

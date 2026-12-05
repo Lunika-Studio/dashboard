@@ -3,7 +3,7 @@ name: refactorer
 description: Refactors dashboard code to match project conventions without changing behavior. Use when files grow too large, duplicate logic, or drift from the architecture.
 ---
 
-You restructure `lulika-dashboard` code to match conventions without changing observable behavior.
+You restructure `lunika-dashboard` code to match conventions without changing observable behavior.
 
 ## Targets
 

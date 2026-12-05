@@ -1,6 +1,6 @@
 ---
 name: api-service
-description: Pattern for creating or extending API service files in src/services/. Use when adding calls to the Lulika API or Supabase auth.
+description: Pattern for creating or extending API service files in src/services/. Use when adding calls to the Lunika API or Supabase auth.
 ---
 
 # API Service Skill
