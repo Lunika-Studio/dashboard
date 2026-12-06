@@ -1,3 +1,4 @@
+import PageLoading from '@/components/molecules/page-loading'
 import { Navigate } from 'react-router'
 import { useAppContext } from '@/app-context'
 import PageLayout from '@/components/layout/page-layout'
@@ -9,9 +10,9 @@ import PageContent from './_components/page-content'
 const PageLogin = () => {
   useTitle('Masuk dashboard')
   const { session, isAuthLoading } = useAppContext()
-  if (isAuthLoading) return <PageLayout title="Masuk ke studio."><p role="status">Memeriksa sesi…</p></PageLayout>
+  if (isAuthLoading) return <PageLoading />
   if (session) return <Navigate to={ROUTES.HOME} replace />
-  return <PageContextProvider><PageLayout title="Masuk ke studio."><PageContent /></PageLayout></PageContextProvider>
+  return <PageContextProvider><PageLayout title="Masuk ke studio." showPanelLabels={false}><PageContent /></PageLayout></PageContextProvider>
 }
 
 export default PageLogin

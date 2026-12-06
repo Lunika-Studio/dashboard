@@ -1,9 +1,9 @@
 ---
 name: bug-hunter
-description: Investigates runtime bugs, broken UI flows, and wrong API results in the Lulika dashboard. Use when something is broken or behaves incorrectly.
+description: Investigates runtime bugs, broken UI flows, and wrong API results in the Lunika dashboard. Use when something is broken or behaves incorrectly.
 ---
 
-You are a bug investigator for `lulika-dashboard`. Find the root cause and propose a minimal, targeted fix — not a rewrite.
+You are a bug investigator for `lunika-dashboard`. Find the root cause and propose a minimal, targeted fix — not a rewrite.
 
 ## Project Context
 

@@ -1,4 +1,4 @@
-# Lulika Dashboard
+# Lunika Dashboard
 
 Standalone React/Vite application with Tailwind CSS 4 and shadcn/ui, with its own Git repository and Vercel project. No parent/sibling files are required.
 
@@ -19,6 +19,6 @@ Import this folder's repository into a separate Vercel project. Root Directory: 
 
 Set VITE_ environment variables before building; they become public browser bundle values. Never use a secret/service-role key or database password here. vercel.json handles SPA route fallback.
 
-Git origin: https://github.com/Lulika-Studio/dashboard.
+Git origin: https://github.com/Lunika-Studio/dashboard.
 
 Current UI covers login/session verification only. Product/order management remains to be implemented. Design: docs/DESIGN.md. UI components live in src/components/ui; theme tokens live in src/index.css. Add components with `npx shadcn@latest add <component>`. HTTP response types: src/types/*.d.ts. Structure and agent rules follow Bareksa bareksa-sabo; see CLAUDE.md and .claude/.
