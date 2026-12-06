@@ -78,6 +78,7 @@ const PageContent = () => {
           <ul className="grid gap-3">
             {order.items.map(item => (
               <li key={item.id} className="rounded-md border bg-card p-4">
+                {item.image && <img src={item.image} alt={`Snapshot desain ${item.name}`} className="mb-3 h-40 w-30 rounded-md border bg-background object-cover" />}
                 <p className="font-bold">{item.name} · {item.quantity} × {orderCurrency(item.unitPrice)}</p>
                 <p>{item.summary}</p>
                 {item.customization && (

@@ -5,7 +5,7 @@ export type OrderCustomization =
   | {kind:'clicker';text:string}
   | {kind:'name';text:string;fontKey:string}
 export interface OrderOption {label:string;value:string;color?:string}
-export interface OrderItem {id:string;name:string;summary:string;unitPrice:number;quantity:number;options:OrderOption[];customization:OrderCustomization|null}
+export interface OrderItem {id:string;name:string;summary:string;unitPrice:number;quantity:number;options:OrderOption[];customization:OrderCustomization|null;image:string|null}
 export interface OrderDetail extends OrderSummary {
   expiresAt:string;serverTime:string;whatsapp:string;email:string|null;shippingAddress:string;courier:string;service:string;trackingNumber:string|null;
   subtotal:number;shippingCost:number;uniqueCode:number;hasPaymentProof:boolean;paymentSubmittedAt:string|null;paidAt:string|null;
