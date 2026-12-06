@@ -15,3 +15,4 @@ export interface OrderDetail extends OrderSummary {
 }
 export interface PaymentProof {url:string;uploadedAt:string}
 export interface OrderTransition {status:'in_production'|'shipped'|'completed'|'cancelled';trackingNumber?:string;note?:string}
+export interface CheckoutSettings{enabled:boolean;maintenance:boolean;paymentWindowMinutes:number;uniqueCodeMax:99|999}
