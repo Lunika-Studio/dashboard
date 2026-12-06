@@ -1,6 +1,7 @@
 export const ROUTES = { HOME: '/', LOGIN: '/login', ADMIN_USERS: '/admin', CATEGORIES: '/kategori', FILAMENTS: '/filament', COURIERS: '/ekspedisi', PRODUCTS: '/produk', PRODUCT_NEW: '/produk/baru', PRODUCT: (id: string) => `/produk/${id}`, SET_PASSWORD: '/atur-password', FORGOT_PASSWORD: '/lupa-password' } as const
 
 export const API_ENDPOINTS = {
+  DASHBOARD: '/v1/admin/dashboard',
   ORDERS: '/v1/admin/orders',
   ORDER: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}`,
   ORDER_PAYMENT_PROOF: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}/payment-proof`,
