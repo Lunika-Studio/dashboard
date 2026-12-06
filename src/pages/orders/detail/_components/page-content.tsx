@@ -4,7 +4,7 @@ import {Input} from '@/components/ui/input'
 import {Label} from '@/components/ui/label'
 import {Textarea} from '@/components/ui/textarea'
 import {AlertDialog,AlertDialogCancel,AlertDialogContent,AlertDialogDescription,AlertDialogFooter,AlertDialogTitle} from '@/components/ui/alert-dialog'
-import {ORDER_STATUSES,orderCurrency,orderDate} from '@/utils/order'
+import {ORDER_STATUSES,courierName,orderCurrency,orderDate,serviceName} from '@/utils/order'
 import type {OrderStatus,OrderTransition} from '@/types/order'
 import {usePageContext} from '../_context'
 
@@ -15,8 +15,8 @@ interface ActionCopy {
   consequence: string
 }
 
-const ACTIONS: Record<OrderTransition['status'], (total: string) => ActionCopy> = {
-  in_production: total => ({ label: 'Konfirmasi pembayaran', consequence: `Pastikan pembayaran QRIS sebesar ${total} sudah benar-benar diterima. Pesanan akan masuk Proses Pengerjaan.` }),
+const ACTIONS: Record<OrderTransition['status'], (total: string, from: OrderStatus) => ActionCopy> = {
+  in_production: (total, from) => ({ label: from === 'payment_verification' ? 'Setujui pembayaran' : 'Konfirmasi pembayaran', consequence: `Pastikan pembayaran QRIS sebesar ${total} sudah benar-benar diterima. Pesanan akan masuk Proses Pengerjaan.` }),
   shipped: () => ({ label: 'Tandai dikirim', consequence: 'Pesanan akan ditandai Dikirim dengan nomor resi yang kamu isi.' }),
   completed: () => ({ label: 'Selesaikan pesanan', consequence: 'Pastikan barang sudah diterima pembeli. Pesanan akan ditandai Selesai.' }),
   cancelled: () => ({ label: 'Batalkan pesanan', consequence: 'Pesanan dibatalkan dan stok yang dipesan dikembalikan. Jika sudah dibayar, pengembalian dana perlu ditangani terpisah.' }),
@@ -40,7 +40,7 @@ const PageContent = () => {
       </div>
     )
   }
-  const copy = action ? ACTIONS[action](orderCurrency(order.total)) : null
+  const copy = action ? ACTIONS[action](orderCurrency(order.total), order.status) : null
   const choices = NEXT[order.status] ?? []
   const focusField = (event: Event) => {
     event.preventDefault()
@@ -53,15 +53,22 @@ const PageContent = () => {
         <section className="rounded-md border bg-card p-4">
           <h2 className="text-xl font-bold">{order.number}</h2>
           <p className="text-sm text-muted-foreground">{orderDate(order.createdAt)} WIB</p>
-          <p className="mt-3 text-2xl font-bold">{orderCurrency(order.total)}</p>
-          <p className="text-sm text-muted-foreground">Subtotal {orderCurrency(order.subtotal)} + ongkir {orderCurrency(order.shippingCost)} + kode unik {orderCurrency(order.uniqueCode)}</p>
+          <dl className="mt-3 grid gap-1 text-sm">
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd>{orderCurrency(order.subtotal)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Ongkir</dt><dd>{orderCurrency(order.shippingCost)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Kode unik</dt><dd>{orderCurrency(order.uniqueCode)}</dd></div>
+            <div className="mt-1 flex justify-between gap-4 border-t pt-2 text-lg font-bold"><dt>Total</dt><dd>{orderCurrency(order.total)}</dd></div>
+          </dl>
         </section>
         <section className="rounded-md border bg-card p-4">
           <h2 className="mb-2 font-bold">Pengiriman</h2>
           <p className="font-semibold">{order.customerName}</p>
           <p>{order.whatsapp}</p>
           <p className="mt-2 wrap-anywhere">{order.shippingAddress}</p>
-          <p className="mt-2 font-semibold">{order.courier.toUpperCase()} · {order.service}</p>
+          <dl className="mt-3 grid gap-1 text-sm">
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Ekspedisi</dt><dd className="font-semibold">{courierName(order.courier)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Layanan</dt><dd className="font-semibold">{serviceName(order.service)}</dd></div>
+          </dl>
           {order.trackingNumber && <p>Resi: {order.trackingNumber}</p>}
           {order.location && <p className="mt-2 text-sm text-muted-foreground">Titik rumah: {order.location.lat.toFixed(6)}, {order.location.lng.toFixed(6)}</p>}
         </section>
@@ -127,7 +134,7 @@ const PageContent = () => {
             <p className="text-sm font-semibold">Ubah status</p>
             {choices.map(choice => (
               <Button key={choice} variant={choice === 'cancelled' ? 'destructive' : 'default'} onClick={() => chooseAction(choice)}>
-                {ACTIONS[choice](orderCurrency(order.total)).label}
+                {ACTIONS[choice](orderCurrency(order.total), order.status).label}
               </Button>
             ))}
           </div>
@@ -151,9 +158,9 @@ const PageContent = () => {
             <Label htmlFor="order-note">{action === 'cancelled' ? 'Alasan pembatalan' : 'Catatan (opsional)'}</Label>
             <Textarea id="order-note" rows={3} className="resize-none" value={note} onChange={event => setNote(event.target.value)} maxLength={500} />
           </div>
-          <AlertDialogFooter className="mt-0 grid grid-cols-2 gap-3">
-            <AlertDialogCancel disabled={busy} className="w-full">Kembali</AlertDialogCancel>
-            <Button className="w-full" variant={action === 'cancelled' ? 'destructive' : 'default'} disabled={busy} onClick={() => void save()}>{busy ? 'Menyimpan…' : copy?.label}</Button>
+          <AlertDialogFooter className="mt-0">
+            <AlertDialogCancel disabled={busy} className="h-9 px-4">Kembali</AlertDialogCancel>
+            <Button className="h-9 px-4" variant={action === 'cancelled' ? 'destructive' : 'default'} disabled={busy} onClick={() => void save()}>{busy ? 'Menyimpan…' : copy?.label}</Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
