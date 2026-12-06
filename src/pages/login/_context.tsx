@@ -5,6 +5,8 @@ import { ROUTES } from '@/constants/url'
 import { errorMessage } from '@/utils/error'
 
 interface LoginContextValue {
+  passwordVisible: boolean
+  togglePassword: () => void
   busy: boolean
   error: string
   isConfigured: boolean
@@ -15,6 +17,8 @@ const PageContext = createContext<LoginContextValue | null>(null)
 const PageContextProvider = ({ children }: { children: ReactNode }) => {
   const { login, isConfigured } = useAppContext()
   const navigate = useNavigate()
+  const [passwordVisible, setPasswordVisible] = useState(false)
+  const togglePassword = useCallback(() => setPasswordVisible(value => !value), [])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const handleSubmit = useCallback(async (event: FormEvent<HTMLFormElement>) => {
@@ -29,7 +33,7 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) { setError(errorMessage(error)) }
     finally { setBusy(false) }
   }, [busy, login, navigate])
-  return <PageContext.Provider value={{ busy, error, isConfigured, handleSubmit }}>{children}</PageContext.Provider>
+  return <PageContext.Provider value={{ passwordVisible, togglePassword, busy, error, isConfigured, handleSubmit }}>{children}</PageContext.Provider>
 }
 
 export const usePageContext = () => {

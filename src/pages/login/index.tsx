@@ -12,7 +12,7 @@ const PageLogin = () => {
   const { session, isAuthLoading } = useAppContext()
   if (isAuthLoading) return <PageLoading />
   if (session) return <Navigate to={ROUTES.HOME} replace />
-  return <PageContextProvider><PageLayout title="Masuk ke studio."><PageContent /></PageLayout></PageContextProvider>
+  return <PageContextProvider><PageLayout title="Masuk ke studio." showPanelLabels={false}><PageContent /></PageLayout></PageContextProvider>
 }
 
 export default PageLogin
