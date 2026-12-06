@@ -64,6 +64,7 @@ const PageContent = () => {
           <h2 className="mb-2 font-bold">Pengiriman</h2>
           <p className="font-semibold">{order.customerName}</p>
           <p>{order.whatsapp}</p>
+          <p className="wrap-anywhere">{order.email ?? 'Email tidak diisi'}</p>
           <p className="mt-2 wrap-anywhere">{order.shippingAddress}</p>
           <dl className="mt-3 grid gap-1 text-sm">
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Ekspedisi</dt><dd className="font-semibold">{courierName(order.courier)}</dd></div>
