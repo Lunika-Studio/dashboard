@@ -9,3 +9,4 @@ export const serviceName=(code:string)=>{
   const label=SERVICE_NAMES[code.toUpperCase()]
   return label?`${label} (${code})`:code
 }
+export const ORDER_STATUS_STYLES:Record<OrderStatus,string>={awaiting_payment:'border-amber-300 bg-amber-100 text-amber-900',payment_verification:'border-sky-300 bg-sky-100 text-sky-900',in_production:'border-violet-300 bg-violet-100 text-violet-900',shipped:'border-indigo-300 bg-indigo-100 text-indigo-900',completed:'border-emerald-300 bg-emerald-100 text-emerald-900',expired:'border-stone-300 bg-stone-200 text-stone-700',cancelled:'border-red-300 bg-red-100 text-red-900'}
