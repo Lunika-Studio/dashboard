@@ -152,3 +152,13 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 
 - Permintaan terakhir: tulisan Dashboard dan footer Panel internal disembunyikan khusus login; PASS Chrome lokal: header tanpa label dan tidak ada footer. Halaman publik lain tetap memakai label semula.
 - API: typecheck/build dan 126 tes lulus pada pemeriksaan ulang sebelum commit. Grafik, login dan logo masuk commit terpisah; env lokal tidak disertakan.
+
+## Sinkronisasi handoff setelah push — 2026-12-06
+
+Perubahan sesi ini sudah didorong ke development: API e89dc25, dashboard cac45a1, store 1c33718. Keterangan “belum commit/push” pada log sebelumnya adalah riwayat saat pengujian. Pemeriksaan sebelum push: typecheck/build ketiga repo dan 126 tes API lulus. Deployment dev terpicu, tetapi kesiapan deployment terakhir belum diperiksa. Dokumen keamanan gabungan ada di [SECURITY.md](../../SECURITY.md); checklist belum semuanya selesai. Pembaruan dokumen ini belum commit/push.
+
+## CSP terautentikasi dan persiapan enforce — 2026-12-06
+
+- PASS Chrome pada domain dev-dashboard dengan header Report-Only: sesi admin asli, beranda/grafik pesanan dan pendapatan, daftar/filter pesanan, detail dengan snapshot, gambar bukti privat dari signed URL (gambar termuat), dua canvas viewer Name dan Clicker, daftar produk dan form/pengelola foto, navigasi penuh yang memuat ulang sesi. Log tidak mencatat pelanggaran CSP; ada peringatan THREE.Clock deprecated yang tidak terkait CSP.
+- Produk saat diperiksa tidak memiliki foto; tidak mengunggah/mengubah produk, pesanan atau bukti. PUT unggahan foto baru dan refresh token setelah expiry belum diuji dalam sesi ini. Koneksi auth/API dan gambar Storage sudah dipakai oleh sesi/detail pesanan.
+- vercel.json menggabungkan aturan lengkap dengan frame-ancestors/base-uri/object-src/form-action menjadi satu header Content-Security-Policy enforce. Tidak menambahkan unsafe-eval atau host baru. Pemeriksaan setelah deployment enforce dicatat berikutnya; bagian ini sendiri belum menyatakan perubahan live.
