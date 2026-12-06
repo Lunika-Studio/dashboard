@@ -109,3 +109,10 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 
 - Halaman `/ekspedisi` (menu Pengelolaan, di atas Filament): daftar kurir dengan saklar aktif/mati (shadcn `Switch`), jumlah kurir aktif, peringatan bila tidak ada yang aktif, toast saat disimpan; saklar dinonaktifkan sementara selama satu perubahan disimpan. Menyimpan lewat `PATCH /v1/admin/shipping/couriers/:code`.
 - PASS: typecheck, build. NOT VERIFIED di browser (butuh login admin) dan terhadap API live (migrasi belum dijalankan).
+
+## Detail pesanan, preview 3D, header keamanan (2026-12-06)
+
+- Detail pesanan: kolom kanan berisi status, gambar bukti transfer (URL bertanda tangan dari API), dan tombol ubah status (Konfirmasi/Setujui pembayaran, Tandai dikirim, Selesaikan, Batalkan); rincian harga per baris; ekspedisi dan layanan terpisah; email pembeli; snapshot desain per barang. Dialog konfirmasi memfokuskan kolom isian dan memakai tombol kompak.
+- Preview 3D read-only (`components/molecules/order-preview/`, disalin dari viewer store: tanpa suara dan tanpa tekan keycap) dimuat malas. PASS browser lewat halaman uji sementara (sudah dihapus): clicker ABC merah muda dan name keychain font tulisan tangan tampil dengan warna dari data pesanan. Teks dan font dari pesanan divalidasi API.
+- `vercel.json`: `frame-ancestors`, `nosniff`, `Referrer-Policy`, dan HSTS ditegakkan; CSP penuh berstatus **Report-Only**. Header terbukti terkirim dari `dev-dashboard` lewat `curl -I`.
+- PASS: typecheck dan build. NOT VERIFIED di browser: halaman pesanan asli (butuh login admin), aksi ubah status, gambar bukti, dan efek CSP Report-Only (periksa console setelah dipakai dengan login, lalu tegakkan).
