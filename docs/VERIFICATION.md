@@ -116,3 +116,39 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 - Preview 3D read-only (`components/molecules/order-preview/`, disalin dari viewer store: tanpa suara dan tanpa tekan keycap) dimuat malas. PASS browser lewat halaman uji sementara (sudah dihapus): clicker ABC merah muda dan name keychain font tulisan tangan tampil dengan warna dari data pesanan. Teks dan font dari pesanan divalidasi API.
 - `vercel.json`: `frame-ancestors`, `nosniff`, `Referrer-Policy`, dan HSTS ditegakkan; CSP penuh berstatus **Report-Only**. Header terbukti terkirim dari `dev-dashboard` lewat `curl -I`.
 - PASS: typecheck dan build. NOT VERIFIED di browser: halaman pesanan asli (butuh login admin), aksi ubah status, gambar bukti, dan efek CSP Report-Only (periksa console setelah dipakai dengan login, lalu tegakkan).
+
+## Pemeriksaan CSP Chrome — 2026-12-06
+
+- Target: `https://dev-dashboard.lunikastudio.com`, menggunakan Chrome. Domain dev diarahkan ke `/login`; sesi localhost yang sudah masuk tidak berlaku lintas origin.
+- PASS: halaman login tampil; log Chrome tingkat error/warn kosong pada pemeriksaan halaman tersebut.
+- PASS: response publik HTTP 200; header live cocok dengan `vercel.json`: `frame-ancestors 'none'`, `base-uri 'self'`, `object-src 'none'`, `form-action 'self'` enforce; kebijakan lengkap masih `Content-Security-Policy-Report-Only`. HSTS, nosniff, DENY, dan no-referrer terkirim.
+- Belum selesai: pemeriksaan halaman terautentikasi (detail pesanan, bukti bayar, 3D, produk/foto, sesi Supabase). Tab dev diserahkan kepada pemilik untuk login. Jangan menyimpulkan aman untuk enforce hanya dari login atau Vite localhost; Vite tidak memasang header `vercel.json`.
+- Tidak mengubah CSP, env, deployment, data pesanan, maupun perubahan badge yang sudah ada di working tree. Tidak menjalankan ulang typecheck/build karena perubahan sesi ini hanya dokumentasi.
+
+## Beranda operasional dan grafik — 2026-12-06
+
+- Beranda menggantikan kartu akses admin dengan ringkasan pesanan, pendapatan barang, verifikasi pembayaran, pekerjaan aktif, grafik batang shadcn/Recharts, antrean dan lima pesanan terbaru. Periode 7/30 hari dan metrik grafik tersimpan di URL. Hari tanpa transaksi bernilai nol; rincian data harian bisa dibuka lewat keyboard.
+- Sumber data: endpoint admin `GET /v1/admin/dashboard?days=7|30`. Pendapatan adalah subtotal barang berdasarkan `paid_at` untuk status in_production/shipped/completed, tanpa ongkir/kode unik; cancelled tidak dihitung. Pesanan masuk berdasarkan created_at, termasuk expired/cancelled. Semua tanggal WIB. Antrean dan pesanan terbaru mencakup semua periode. Menunggu pembayaran yang sudah lewat expires_at ditampilkan sebagai expired tanpa mutasi dari endpoint ringkasan.
+- PASS: production build (termasuk pemeriksaan TypeScript). Chart dimuat dalam chunk route home. Peringatan chunk besar pada bundle utama/3D masih ada.
+- PASS Chrome dengan sesi admin asli, dashboard localhost dan API lokal memakai database dev: data ringkasan/grafik tampil; toggle pendapatan, filter 30 hari, tabel harian dengan Space, tautan verifikasi membuka daftar dengan filter yang benar. Desktop dan viewport 390×844 diperiksa, tidak ada overflow halaman (scrollWidth = clientWidth); viewport direset. Console error/warn kosong pada pemeriksaan ini.
+- API lokal dijalankan tanpa watch karena batas file watcher sistem. `.env.local` dashboard diarahkan ke `http://localhost:4000` untuk memakai endpoint baru; perubahan env ini gitignored. Jalankan API lokal untuk memakai beranda sebelum endpoint di-deploy.
+- Loading terlihat di Chrome. State kosong/error tersedia di UI; endpoint kosong diuji dengan PGlite, tetapi kondisi kosong/error UI belum disimulasikan di Chrome. Safari/iPhone dan CSP header deployment untuk grafik baru belum diuji. CSP lengkap dashboard tetap Report-Only.
+- Tidak membuat pesanan atau mengubah pembayaran saat pemeriksaan beranda. Endpoint, UI dan dependensi baru belum commit/push/deploy. Perubahan badge pesanan yang sudah ada dipertahankan.
+
+## Login ringkas dan tampil/sembunyi password — 2026-12-06
+
+- Layout publik memakai kolom terpusat maksimal 432px, judul lebih ringkas, logo dan footer sejajar; shell yang sama dipakai halaman lupa/atur password. Form login memakai shadcn Card, jarak field konsisten, tombol Masuk penuh dan error di dalam form.
+- Tombol mata menggunakan Button type=button, aria-label dinamis, aria-pressed dan aria-controls. State di context halaman; input default password, berubah menjadi text saat ditampilkan, dan kembali tersembunyi saat halaman dibuka ulang. Autocomplete username/current-password tetap tersedia.
+- PASS: TypeScript dan production build. PASS Chrome pada hasil build lokal port 5174: desktop dan viewport 390×844, toggle mouse dan Space, perubahan tipe input password/text, label aksesibel, navigasi Lupa password dan kembali. Tidak ada overflow halaman di mobile; viewport direset; console error/warn kosong.
+- Uji memakai teks password contoh tanpa menekan Masuk atau mengirim reset email. Sesi admin utama localhost:5173 tetap dipertahankan. Validasi nilai password melalui evaluator tidak dipakai sebagai bukti karena field sensitif disamarkan oleh alat; tampilan teks contoh diperiksa secara visual.
+- Tidak menguji ulang autentikasi sukses/gagal atau email pemulihan dalam perubahan ini. Tidak ada commit/push/deploy.
+
+## Logo transparan — 2026-12-06
+
+- Atas permintaan pemilik, ganti isi PNG logo icon, vertical, horizontal dan horizontal-header pada URL /brand/ yang sama di store dan dashboard; tidak mengganti env. Versi transparan dibuat lewat imagegen dari logo asli dan diperiksa visual; PNG RGBA. Header baru 2170×725, atribut ukuran intrinsik disesuaikan.
+- PASS Chrome lokal: logo login memuat di URL lama dan menyatu dengan latar tanpa kotak krem. Belum deploy; URL live memakai file baru setelah deployment repo terkait.
+
+## Pemeriksaan sebelum commit/push — 2026-12-06
+
+- Permintaan terakhir: tulisan Dashboard dan footer Panel internal disembunyikan khusus login; PASS Chrome lokal: header tanpa label dan tidak ada footer. Halaman publik lain tetap memakai label semula.
+- API: typecheck/build dan 126 tes lulus pada pemeriksaan ulang sebelum commit. Grafik, login dan logo masuk commit terpisah; env lokal tidak disertakan.
