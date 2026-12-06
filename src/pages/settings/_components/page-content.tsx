@@ -50,7 +50,7 @@ const PageContent=()=>{
       {!isOwner&&<p className="mt-2 text-sm text-muted-foreground">Hanya owner yang dapat mengubah pengaturan.</p>}
     </Card>
     <Card>
-      <SwitchRow id="maintenance" title="Mode maintenance" description="Beranda toko menampilkan halaman Coming Soon. Halaman produk, checkout, dan pesanan yang sudah ada tetap bisa dibuka lewat alamat langsung." checked={settings.maintenance} disabled={!isOwner||busy} onChange={value=>void change({maintenance:value},value?'Mode maintenance dinyalakan.':'Mode maintenance dimatikan.')}/>
+      <SwitchRow id="maintenance" title="Mode maintenance" description="Beranda toko menampilkan halaman Coming Soon. Halaman produk, checkout, dan pesanan yang sudah ada tetap bisa dibuka lewat alamat langsung. Tidak berlaku di lingkungan dev (preview)." checked={settings.maintenance} disabled={!isOwner||busy} onChange={value=>void change({maintenance:value},value?'Mode maintenance dinyalakan.':'Mode maintenance dimatikan.')}/>
     </Card>
     <PaymentCard key={`${settings.paymentWindowMinutes}-${settings.uniqueCodeMax}`} settings={settings}/>
   </div>
