@@ -16,6 +16,9 @@ const PageCouriers = lazy(() => import('@/pages/couriers'))
 const PageFilaments = lazy(() => import('@/pages/filaments'))
 const PageSetPassword = lazy(() => import('@/pages/set-password'))
 const Page404 = lazy(() => import('@/pages/404'))
+const PageOrders = lazy(() => import('@/pages/orders'))
+const PageOrderDetail = lazy(() => import('@/pages/orders/detail'))
+const PageSettings = lazy(() => import('@/pages/settings'))
 
 const Router = () => (
   <BrowserRouter>
@@ -26,6 +29,9 @@ const Router = () => (
         <Route element={<AuthLayout />}>
           <Route element={<AdminLayout />}>
             <Route path={ROUTES.HOME} element={<PageHome />} />
+            <Route path="/pesanan" element={<PageOrders />} />
+            <Route path="/pesanan/:number" element={<PageOrderDetail />} />
+            <Route path="/pengaturan" element={<PageSettings />} />
             <Route path={ROUTES.PRODUCTS} element={<PageProducts />} />
             <Route path={ROUTES.PRODUCT_NEW} element={<PageProductForm />} />
             <Route path="/produk/:id" element={<PageProductForm />} />
