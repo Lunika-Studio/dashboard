@@ -104,3 +104,8 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 
 - `compressImage` (`src/utils/image.ts`) memakai library **Compressor.js** (`compressorjs`): sisi terpanjang maks 1600 px, orientasi EXIF diterapkan (foto iPhone tidak miring), hasil WebP kualitas 0,82. Browser yang tidak bisa menulis WebP dari canvas (Safari/iPhone; dideteksi lewat `toDataURL('image/webp')`) memakai JPEG kualitas 0,85 dengan latar putih lewat `beforeDraw`. Bila pengecilan gagal atau hasilnya tidak lebih kecil (`strict`), file asli dipakai. Sebelumnya foto dari iPhone lolos tanpa kompresi (2,2 MB, 3024×4032) karena kode lama menyerah saat Safari menghasilkan PNG.
 - PASS (browser pane, foto buatan): JPEG 3024×4032 1,9 MB → WebP 1200×1600 235 KB; jalur Safari (disimulasikan: canvas tidak bisa menulis WebP) → JPEG 1200×1600 385 KB; PNG transparan lewat jalur JPEG → latar putih (piksel sudut 255,255,255), 12 KB; foto kecil 600×400 tidak diperbesar; file rusak dikembalikan apa adanya; typecheck dan build. NOT VERIFIED: di iPhone/Safari sungguhan (hanya disimulasikan), dan foto yang sudah terunggah sebelumnya tetap berukuran asli sampai diunggah ulang.
+
+## Halaman Ekspedisi
+
+- Halaman `/ekspedisi` (menu Pengelolaan, di atas Filament): daftar kurir dengan saklar aktif/mati (shadcn `Switch`), jumlah kurir aktif, peringatan bila tidak ada yang aktif, toast saat disimpan; saklar dinonaktifkan sementara selama satu perubahan disimpan. Menyimpan lewat `PATCH /v1/admin/shipping/couriers/:code`.
+- PASS: typecheck, build. NOT VERIFIED di browser (butuh login admin) dan terhadap API live (migrasi belum dijalankan).
