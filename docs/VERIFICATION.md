@@ -95,3 +95,12 @@ Real admin sign-in and database access remain unverified. Product/order manageme
 
 - Foto dikecilkan di browser sebelum diunggah (`src/utils/image.ts`): sisi terpanjang maks 1600 px, diubah ke WebP kualitas 0,82, orientasi EXIF diterapkan; bila gagal atau hasilnya tidak lebih kecil, file asli dipakai. Batas 20 MB berlaku untuk file asli yang dipilih.
 - PASS (fungsi diuji di browser dengan gambar buatan): PNG 4000×3000 (7,8 MB) → WebP 1600×1200 (193 KB); WebP kecil tidak diubah; file rusak dikembalikan apa adanya. NOT VERIFIED: foto kamera sungguhan dengan EXIF rotasi, dan alur unggah penuh ke Storage.
+
+## Menu
+
+- Menu: Kategori di atas Produk; Filament pindah ke grup Pengelolaan (di atas Admin). PASS: typecheck. NOT VERIFIED di browser (butuh login admin).
+
+## Kompresi foto dengan Compressor.js
+
+- `compressImage` (`src/utils/image.ts`) memakai library **Compressor.js** (`compressorjs`): sisi terpanjang maks 1600 px, orientasi EXIF diterapkan (foto iPhone tidak miring), hasil WebP kualitas 0,82. Browser yang tidak bisa menulis WebP dari canvas (Safari/iPhone; dideteksi lewat `toDataURL('image/webp')`) memakai JPEG kualitas 0,85 dengan latar putih lewat `beforeDraw`. Bila pengecilan gagal atau hasilnya tidak lebih kecil (`strict`), file asli dipakai. Sebelumnya foto dari iPhone lolos tanpa kompresi (2,2 MB, 3024×4032) karena kode lama menyerah saat Safari menghasilkan PNG.
+- PASS (browser pane, foto buatan): JPEG 3024×4032 1,9 MB → WebP 1200×1600 235 KB; jalur Safari (disimulasikan: canvas tidak bisa menulis WebP) → JPEG 1200×1600 385 KB; PNG transparan lewat jalur JPEG → latar putih (piksel sudut 255,255,255), 12 KB; foto kecil 600×400 tidak diperbesar; file rusak dikembalikan apa adanya; typecheck dan build. NOT VERIFIED: di iPhone/Safari sungguhan (hanya disimulasikan), dan foto yang sudah terunggah sebelumnya tetap berukuran asli sampai diunggah ulang.

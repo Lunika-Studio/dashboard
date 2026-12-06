@@ -1,30 +1,56 @@
+import Compressor from 'compressorjs'
+
 /** Sisi terpanjang foto produk setelah dikecilkan; cukup tajam untuk layar ponsel dan desktop. */
 export const MAX_PHOTO_SIDE = 1600
 const WEBP_QUALITY = 0.82
+const JPEG_QUALITY = 0.85
+const ALLOWED_TYPES = ['image/webp', 'image/jpeg', 'image/png']
 
-const toWebp = (canvas: HTMLCanvasElement) => new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', WEBP_QUALITY))
-
-/**
- * Mengecilkan dan mengubah foto ke WebP di browser sebelum diunggah, supaya halaman toko ringan.
- * Orientasi EXIF diterapkan. Bila gagal, atau hasilnya tidak lebih kecil, file asli yang dipakai.
- */
-export const compressImage = async (file: File): Promise<File> => {
+// Safari tidak bisa menulis WebP dari canvas: toDataURL diam-diam menghasilkan PNG, jadi cukup memeriksa awalan hasilnya.
+const canEncodeWebp = () => {
   try {
-    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
-    const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(bitmap.width * scale)
-    canvas.height = Math.round(bitmap.height * scale)
-    const context = canvas.getContext('2d')
-    if (!context) return file
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-    bitmap.close()
-    const blob = await toWebp(canvas)
-    // Browser yang tidak bisa menulis WebP mengembalikan format lain; pakai file asli saja.
-    if (!blob || blob.type !== 'image/webp') return file
-    if (scale === 1 && blob.size >= file.size) return file
-    return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}.webp`, { type: 'image/webp' })
+    return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp')
   } catch {
-    return file
+    return false
   }
 }
+
+const extensionFor = (type: string) => {
+  if (type === 'image/webp') return 'webp'
+  if (type === 'image/jpeg') return 'jpg'
+  return 'png'
+}
+
+/**
+ * Mengecilkan foto di browser sebelum diunggah (Compressor.js): sisi terpanjang maks 1600 px, orientasi EXIF diterapkan
+ * (foto iPhone tidak miring), hasilnya WebP, atau JPEG berlatar putih di browser yang tidak bisa menulis WebP (Safari/iPhone).
+ * File asli dipakai bila pengecilan gagal atau hasilnya tidak lebih kecil.
+ */
+export const compressImage = (file: File): Promise<File> => new Promise(resolve => {
+  const webp = canEncodeWebp()
+  const mimeType = webp ? 'image/webp' : 'image/jpeg'
+  new Compressor(file, {
+    quality: webp ? WEBP_QUALITY : JPEG_QUALITY,
+    maxWidth: MAX_PHOTO_SIDE,
+    maxHeight: MAX_PHOTO_SIDE,
+    mimeType,
+    checkOrientation: true,
+    strict: true,
+    // JPEG tidak punya transparansi: latar putih supaya PNG transparan tidak menjadi hitam.
+    beforeDraw(context, canvas) {
+      if (webp) return
+      context.fillStyle = '#ffffff'
+      context.fillRect(0, 0, canvas.width, canvas.height)
+    },
+    success(result) {
+      if (result === file || !ALLOWED_TYPES.includes(result.type)) {
+        resolve(file)
+        return
+      }
+      resolve(new File([result], `${file.name.replace(/\.[^.]+$/, '')}.${extensionFor(result.type)}`, { type: result.type }))
+    },
+    error() {
+      resolve(file)
+    },
+  })
+})
