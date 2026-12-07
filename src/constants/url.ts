@@ -11,6 +11,7 @@ export const API_ENDPOINTS = {
   ADMIN_PROFILE: '/v1/admin/me',
   ADMIN_USERS: '/v1/admin/users',
   ADMIN_USER: (id: string) => `/v1/admin/users/${encodeURIComponent(id)}`,
+  ADMIN_USER_RESEND_INVITE: (id: string) => `/v1/admin/users/${encodeURIComponent(id)}/resend-invite`,
   CATEGORIES: '/v1/admin/categories',
   CATEGORY: (id: string) => `/v1/admin/categories/${encodeURIComponent(id)}`,
   PRODUCTS: '/v1/admin/products',

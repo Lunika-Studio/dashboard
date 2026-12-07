@@ -25,3 +25,10 @@ export const revokeAdminUser = (token: string, id: string): Promise<ServiceResul
       .then(() => resolve({ data: null, status: true }))
       .catch(reject)
   })
+
+export const resendAdminInvite = (token: string, id: string): Promise<ServiceResult<null>> =>
+  new Promise((resolve, reject) => {
+    api.post(API_ENDPOINTS.ADMIN_USER_RESEND_INVITE(id), undefined, { headers: authHeader(token) })
+      .then(() => resolve({ data: null, status: true }))
+      .catch(reject)
+  })

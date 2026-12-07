@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type FormE
 import { toast } from 'sonner'
 import { useAppContext } from '@/app-context'
 import type { AdminUser } from '@/types/admin-user'
-import { getAdminUsers, inviteAdminUser, revokeAdminUser } from '@/services/admin-user'
+import { getAdminUsers, inviteAdminUser, resendAdminInvite, revokeAdminUser } from '@/services/admin-user'
 import { errorMessage } from '@/utils/error'
 
 interface AdminUsersContextValue {
@@ -22,6 +22,8 @@ interface AdminUsersContextValue {
   openRevoke: (user: AdminUser) => void
   closeRevoke: () => void
   confirmRevoke: () => Promise<void>
+  resendingId: string | null
+  resendInvite: (user: AdminUser) => Promise<void>
 }
 
 const PageContext = createContext<AdminUsersContextValue | null>(null)
@@ -35,6 +37,7 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
   const [inviteBusy, setInviteBusy] = useState(false)
   const [revokeTarget, setRevokeTarget] = useState<AdminUser | null>(null)
   const [revokeBusy, setRevokeBusy] = useState(false)
+  const [resendingId, setResendingId] = useState<string | null>(null)
   const token = session?.access_token
 
   const handleFetch = useCallback(async (signal?: AbortSignal) => {
@@ -108,10 +111,23 @@ const PageContextProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [token, revokeTarget, handleFetch])
 
+  const resendInvite = useCallback(async (target: AdminUser) => {
+    if (!token || resendingId) return
+    setResendingId(target.id)
+    try {
+      await resendAdminInvite(token, target.id)
+      toast.success(`Undangan dikirim ulang ke ${target.email ?? 'email tersebut'}.`)
+    } catch (error) {
+      toast.error(errorMessage(error))
+    } finally {
+      setResendingId(null)
+    }
+  }, [token, resendingId])
+
   return <PageContext.Provider value={{
     users, isLoading, error, refetch, currentUserId: user?.id ?? null, isOwner: user?.role === 'owner',
     inviteOpen, openInvite, closeInvite, inviteBusy, handleInvite,
-    revokeTarget, revokeBusy, openRevoke, closeRevoke, confirmRevoke,
+    revokeTarget, revokeBusy, openRevoke, closeRevoke, confirmRevoke, resendingId, resendInvite,
   }}>{children}</PageContext.Provider>
 }
 
