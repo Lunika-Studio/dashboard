@@ -1,4 +1,4 @@
-import { MailX, UserMinus } from 'lucide-react'
+import { MailX, Send, UserMinus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { AdminUser } from '@/types/admin-user'
@@ -23,7 +23,7 @@ const lastSignInLabel = (user: AdminUser) => {
 }
 
 const AdminRow = ({ user }: { user: AdminUser }) => {
-  const { currentUserId, isOwner, openRevoke } = usePageContext()
+  const { currentUserId, isOwner, openRevoke, resendingId, resendInvite } = usePageContext()
   const isSelf = user.id === currentUserId
   const canRevoke = isOwner && !isSelf
   const isInvited = user.status === 'invited'
@@ -37,6 +37,9 @@ const AdminRow = ({ user }: { user: AdminUser }) => {
     <TableCell className="px-3 py-3 sm:px-4">{statusLabel(user)}</TableCell>
     <TableCell className="hidden px-3 py-3 sm:px-4 whitespace-nowrap md:table-cell">{lastSignInLabel(user)}</TableCell>
     {isOwner && <TableCell className="px-3 py-3 sm:px-4 text-right whitespace-nowrap">
+      {isInvited && <Button className="mr-2 size-11" size="icon" variant="outline" disabled={resendingId !== null} onClick={() => void resendInvite(user)} aria-label={`Kirim ulang undangan ${user.email ?? ''}`.trim()} title="Kirim ulang undangan">
+        <Send aria-hidden="true" />
+      </Button>}
       {canRevoke && <Button className="size-11" size="icon" variant="destructive" onClick={() => openRevoke(user)} aria-label={`${revokeLabel} ${user.email ?? ''}`.trim()} title={revokeLabel}>
         {isInvited ? <MailX aria-hidden="true" /> : <UserMinus aria-hidden="true" />}
       </Button>}
