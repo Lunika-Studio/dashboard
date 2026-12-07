@@ -17,7 +17,8 @@ const Overlay = ({ status }: { status: ViewerStatus }) => {
 const ItemPreview = ({ item }: { item: OrderItem }) => {
   const [status, setStatus] = useState<ViewerStatus>('loading')
   const customization = item.customization
-  if (!customization) return null
+  // Character Keychain belum punya pratinjau 3D di dashboard; admin memakai foto desain dan daftar opsi di item.
+  if (!customization || customization.kind === 'character') return null
   return (
     <div className="relative mt-3 h-72 overflow-hidden rounded-md border bg-secondary/40">
       {customization.kind === 'clicker' && (
