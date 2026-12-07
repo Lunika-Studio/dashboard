@@ -30,7 +30,7 @@ const NEXT: Partial<Record<OrderStatus, OrderTransition['status'][]>> = {
 }
 
 const PageContent = () => {
-  const { order, proof, proofError, loading, error, retry, action, setAction, chooseAction, note, setNote, trackingNumber, setTrackingNumber, busy, save } = usePageContext()
+  const { order, openCustomerPage, linkBusy, proof, proofError, loading, error, retry, action, setAction, chooseAction, note, setNote, trackingNumber, setTrackingNumber, busy, save } = usePageContext()
   if (loading) return <p role="status">Memuat pesanan…</p>
   if (error || !order) {
     return (
@@ -53,6 +53,10 @@ const PageContent = () => {
         <section className="rounded-md border bg-card p-4">
           <h2 className="text-xl font-bold">{order.number}</h2>
           <p className="text-sm text-muted-foreground">{orderDate(order.createdAt)} WIB</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" disabled={linkBusy} onClick={() => void openCustomerPage('open')}>Halaman order</Button>
+            <Button size="sm" variant="outline" disabled={linkBusy} onClick={() => void openCustomerPage('copy')}>Salin tautan pembeli</Button>
+          </div>
           <dl className="mt-3 grid gap-1 text-sm">
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subtotal</dt><dd>{orderCurrency(order.subtotal)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Ongkir</dt><dd>{orderCurrency(order.shippingCost)}</dd></div>
