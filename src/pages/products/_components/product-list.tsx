@@ -1,10 +1,12 @@
 import { ImageOff, Pencil, Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ROUTES } from '@/constants/url'
 import type { Product } from '@/types/product'
 import { formatCurrency } from '@/utils/number'
+import { STATUS_BADGE } from '@/utils/status-badge'
 import { usePageContext } from '../_context'
 
 const statusText = (product: Product) => product.active ? 'Tayang' : 'Draf'
@@ -26,7 +28,7 @@ const ProductRow = ({ product }: { product: Product }) => {
     </TableCell>
     <TableCell className="hidden px-4 py-3 sm:table-cell">{product.categoryName ?? <span className="text-muted-foreground">Tanpa kategori</span>}</TableCell>
     <TableCell className="hidden px-4 py-3 whitespace-nowrap sm:table-cell">{product.price === null ? <span className="text-muted-foreground">Belum ada</span> : formatCurrency(product.price)}</TableCell>
-    <TableCell className="hidden px-4 py-3 sm:table-cell">{product.active ? 'Tayang' : <span className="text-muted-foreground">Draf</span>}</TableCell>
+    <TableCell className="hidden px-4 py-3 sm:table-cell"><Badge className={product.active ? STATUS_BADGE.active : STATUS_BADGE.inactive}>{statusText(product)}</Badge></TableCell>
     <TableCell className="px-3 py-3 text-right whitespace-nowrap sm:px-4">
       <div className="flex justify-end gap-2">
         <Button className="size-11" size="icon" variant="secondary" asChild><Link to={ROUTES.PRODUCT(product.id)} aria-label={`Ubah ${product.name}`} title="Ubah"><Pencil aria-hidden="true" /></Link></Button>

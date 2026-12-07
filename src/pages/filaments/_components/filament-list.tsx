@@ -1,7 +1,9 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { Filament } from '@/types/filament'
+import { STATUS_BADGE } from '@/utils/status-badge'
 import { usePageContext } from '../_context'
 
 const FilamentRow = ({ filament }: { filament: Filament }) => {
@@ -18,7 +20,7 @@ const FilamentRow = ({ filament }: { filament: Filament }) => {
     </TableCell>
     <TableCell className="hidden px-4 py-3 sm:table-cell">{filament.material}</TableCell>
     <TableCell className="hidden px-4 py-3 font-mono text-sm sm:table-cell">{filament.colorHex}</TableCell>
-    <TableCell className="px-3 py-3 whitespace-nowrap sm:px-4">{filament.active ? 'Aktif' : <span className="text-muted-foreground">Nonaktif</span>}</TableCell>
+    <TableCell className="px-3 py-3 whitespace-nowrap sm:px-4"><Badge className={filament.active ? STATUS_BADGE.active : STATUS_BADGE.inactive}>{filament.active ? 'Aktif' : 'Nonaktif'}</Badge></TableCell>
     <TableCell className="px-3 py-3 text-right whitespace-nowrap sm:px-4">
       <div className="flex justify-end gap-2">
         <Button className="size-11" size="icon" variant="secondary" onClick={() => openEdit(filament)} aria-label={`Ubah ${filament.name} ${filament.material}`} title="Ubah"><Pencil aria-hidden="true" /></Button>
