@@ -1,7 +1,9 @@
 import { MailX, Send, UserMinus } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { AdminUser } from '@/types/admin-user'
+import { STATUS_BADGE } from '@/utils/status-badge'
 import { usePageContext } from '../_context'
 
 const dateFormat = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
@@ -34,7 +36,7 @@ const AdminRow = ({ user }: { user: AdminUser }) => {
       <span className="block text-xs font-normal text-muted-foreground sm:hidden">{roleLabel(user)}</span>
     </TableCell>
     <TableCell className="hidden px-3 py-3 sm:px-4 sm:table-cell">{roleLabel(user)}</TableCell>
-    <TableCell className="px-3 py-3 sm:px-4">{statusLabel(user)}</TableCell>
+    <TableCell className="px-3 py-3 sm:px-4"><Badge className={isInvited ? STATUS_BADGE.pending : STATUS_BADGE.active}>{statusLabel(user)}</Badge></TableCell>
     <TableCell className="hidden px-3 py-3 sm:px-4 whitespace-nowrap md:table-cell">{lastSignInLabel(user)}</TableCell>
     {isOwner && <TableCell className="px-3 py-3 sm:px-4 text-right whitespace-nowrap">
       {isInvited && <Button className="mr-2 size-11" size="icon" variant="outline" disabled={resendingId !== null} onClick={() => void resendInvite(user)} aria-label={`Kirim ulang undangan ${user.email ?? ''}`.trim()} title="Kirim ulang undangan">
