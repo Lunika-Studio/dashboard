@@ -5,6 +5,7 @@ export const API_ENDPOINTS = {
   ORDERS: '/v1/admin/orders',
   ORDER: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}`,
   ORDER_PAYMENT_PROOF: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}/payment-proof`,
+  ORDER_ACCESS_LINK: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}/access-link`,
   ORDER_STATUS: (number: string) => `/v1/admin/orders/${encodeURIComponent(number)}/status`,
   CHECKOUT_SETTINGS: '/v1/admin/checkout-settings',
   ADMIN_PROFILE: '/v1/admin/me',

@@ -2,7 +2,7 @@ import {createContext,useCallback,useContext,useEffect,useRef,useState,type Reac
 import {useParams} from 'react-router'
 import {toast} from 'sonner'
 import {useAppContext} from '@/app-context'
-import {getOrder,getPaymentProof,transitionOrder} from '@/services/order'
+import {createOrderAccessLink,getOrder,getPaymentProof,transitionOrder} from '@/services/order'
 import type {OrderDetail,OrderTransition,PaymentProof} from '@/types/order'
 import {errorMessage} from '@/utils/error'
 const useOrderDetail=()=>{
@@ -19,6 +19,7 @@ const useOrderDetail=()=>{
   const [proof,setProof]=useState<PaymentProof|null>(null)
   const [proofError,setProofError]=useState('')
   const locked=useRef(false)
+  const [linkBusy,setLinkBusy]=useState(false)
   const load=useCallback(async(signal?:AbortSignal)=>{
     if(!token)return
     setLoading(true);setError('')
@@ -49,7 +50,20 @@ const useOrderDetail=()=>{
     catch(error){toast.error(errorMessage(error))}
     finally{locked.current=false;setBusy(false)}
   }
-  return {order,proof,proofError,loading,error,retry:()=>void load(),action,setAction,chooseAction,note,setNote,trackingNumber,setTrackingNumber,busy,save}
+  // Halaman pesanan pembeli: token baru dibuat di API tiap kali (token pembeli lama tetap berlaku). `open` membuka tab baru, `copy` menyalin tautan untuk dikirim ke pembeli.
+  const openCustomerPage=async(mode:'open'|'copy')=>{
+    if(!token||linkBusy)return
+    // Tab dibuka lebih dulu (masih dalam klik) supaya tidak diblokir pemblokir popup.
+    const tab=mode==='open'?window.open('','_blank'):null
+    setLinkBusy(true)
+    try{
+      const {data}=await createOrderAccessLink(token,number)
+      if(mode==='copy'){await navigator.clipboard.writeText(data.url);toast.success('Tautan pesanan pembeli disalin.')}
+      else if(tab)tab.location.href=data.url
+    }catch(error){tab?.close();toast.error(errorMessage(error))}
+    finally{setLinkBusy(false)}
+  }
+  return {order,openCustomerPage,linkBusy,proof,proofError,loading,error,retry:()=>void load(),action,setAction,chooseAction,note,setNote,trackingNumber,setTrackingNumber,busy,save}
 }
 const PageContext=createContext<ReturnType<typeof useOrderDetail>|null>(null)
 const PageContextProvider=({children}:{children:ReactNode})=><PageContext.Provider value={useOrderDetail()}>{children}</PageContext.Provider>

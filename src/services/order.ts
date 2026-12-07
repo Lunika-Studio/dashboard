@@ -15,6 +15,10 @@ export const transitionOrder=async(token:string,number:string,input:OrderTransit
 export const getPaymentProof=async(token:string,number:string,signal?:AbortSignal):Promise<ServiceResult<PaymentProof>>=>{
   const {data}=await api.get<PaymentProof>(API_ENDPOINTS.ORDER_PAYMENT_PROOF(number),{headers:headers(token),signal});return {data,status:true}
 }
+/** Tautan halaman pesanan untuk pembeli, dengan token baru khusus tautan ini (token pembeli yang lama tetap berlaku). */
+export const createOrderAccessLink=async(token:string,number:string):Promise<ServiceResult<{url:string}>>=>{
+  const {data}=await api.post<{url:string}>(API_ENDPOINTS.ORDER_ACCESS_LINK(number),undefined,{headers:headers(token)});return {data,status:true}
+}
 export const getCheckoutSettings=async(token:string,signal?:AbortSignal):Promise<ServiceResult<CheckoutSettings>>=>{
   const {data}=await api.get<CheckoutSettings>(API_ENDPOINTS.CHECKOUT_SETTINGS,{headers:headers(token),signal});return {data,status:true}
 }
