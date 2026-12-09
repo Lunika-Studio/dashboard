@@ -162,3 +162,11 @@ Perubahan sesi ini sudah didorong ke development: API e89dc25, dashboard cac45a1
 - PASS Chrome pada domain dev-dashboard dengan header Report-Only: sesi admin asli, beranda/grafik pesanan dan pendapatan, daftar/filter pesanan, detail dengan snapshot, gambar bukti privat dari signed URL (gambar termuat), dua canvas viewer Name dan Clicker, daftar produk dan form/pengelola foto, navigasi penuh yang memuat ulang sesi. Log tidak mencatat pelanggaran CSP; ada peringatan THREE.Clock deprecated yang tidak terkait CSP.
 - Produk saat diperiksa tidak memiliki foto; tidak mengunggah/mengubah produk, pesanan atau bukti. PUT unggahan foto baru dan refresh token setelah expiry belum diuji dalam sesi ini. Koneksi auth/API dan gambar Storage sudah dipakai oleh sesi/detail pesanan.
 - vercel.json menggabungkan aturan lengkap dengan frame-ancestors/base-uri/object-src/form-action menjadi satu header Content-Security-Policy enforce. Tidak menambahkan unsafe-eval atau host baru. Pemeriksaan setelah deployment enforce dicatat berikutnya; bagian ini sendiri belum menyatakan perubahan live.
+
+## 9 December 2026 — Approved logo replacement
+
+- Replaced horizontal and horizontal-header PNGs with the owner-approved logo: bold studio beneath lunika, both lines aligned left. Removed the old vertical PNG. Updated intrinsic dimensions and brand documentation.
+- Verified store/dashboard assets are byte-identical, PNG RGBA; existing icon and favicon bytes match Git HEAD unchanged. No active source references to the removed vertical asset remain. Email templates and API email logo configuration already point to the retained dashboard /brand/lunika-horizontal-header.png URL; the live image changes after deployment.
+- Node 24.22.2: npm run typecheck and npm run build passed. Vite reports its existing large-chunk warning. git diff --check passed.
+- Browser lokal http://localhost:5173/login: logo baru terlihat, transparan dan tidak terdistorsi; gambar termuat dengan naturalWidth 1378 dan naturalHeight 515, dirender 160 × sekitar 59,8px. Halaman admin yang membutuhkan login belum diuji pada sesi ini.
+- Local verification only; no deployment or customer emails sent.

@@ -5,7 +5,7 @@ const PageLayout = ({ title, children, showPanelLabels = true }: { title: string
     <a href="#konten" className="absolute -top-24 rounded-md bg-card p-3 focus:top-3">Lewati ke konten</a>
     <div className="w-full max-w-108">
       <header className="mb-7 flex items-center justify-center gap-3">
-        <img src="/brand/lunika-horizontal-header.png" alt="Lunika Studio" width={2170} height={725} className="h-auto w-40" fetchPriority="high" />
+        <img src="/brand/lunika-horizontal-header.png" alt="Lunika Studio" width={1378} height={515} className="h-auto w-40" fetchPriority="high" />
         {showPanelLabels && <span className="border-l border-border pl-3 text-sm text-muted-foreground">Dashboard</span>}
       </header>
       <main id="konten" tabIndex={-1}>
